@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keval Mothaliya — Business Development Executive | Axis Careers LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #01020A;
+  --deep: #050916;
+  --cosmos: #080D1F;
+  --nebula-blue: #0D1F4E;
+  --nebula-purple: #1A0B3B;
+  --star-white: #EEF2FF;
+  --aurora-cyan: #00E5D4;
+  --aurora-blue: #4A9FFF;
+  --aurora-violet: #C084FC;
+  --gold-nova: #FFD166;
+  --gold-dim: #C9974A;
+  --text-body: #B8C8E8;
+  --text-muted: #5A7BA8;
+  --card-glass: rgba(10,20,50,0.65);
+  --border-star: rgba(74,159,255,0.18);
+  --border-gold: rgba(255,209,102,0.2);
+  --transition-smooth: cubic-bezier(.22,.9,.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--star-white);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--aurora-cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(0,229,212,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.15s ease,top 0.15s ease;}
+
+/* SPACE CANVAS */
+#space-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* NEBULA */
+.nebula-layer{position:fixed;pointer-events:none;z-index:1;}
+.nebula-1{top:-20vh;right:-15vw;width:80vw;height:80vh;background:radial-gradient(ellipse 60% 50% at 60% 40%,rgba(76,0,180,0.18) 0%,rgba(0,100,200,0.12) 35%,transparent 70%);filter:blur(60px);animation:nebula-drift 20s ease-in-out infinite alternate;}
+.nebula-2{bottom:-10vh;left:-10vw;width:70vw;height:60vh;background:radial-gradient(ellipse 50% 60% at 40% 60%,rgba(0,180,160,0.14) 0%,rgba(0,60,140,0.1) 40%,transparent 70%);filter:blur(70px);animation:nebula-drift 25s ease-in-out infinite alternate-reverse;}
+.nebula-3{top:40vh;left:20vw;width:60vw;height:50vh;background:radial-gradient(ellipse 40% 40% at 50% 50%,rgba(180,60,255,0.08) 0%,transparent 65%);filter:blur(80px);animation:nebula-drift 30s ease-in-out infinite alternate;}
+@keyframes nebula-drift{from{transform:translate(0,0) scale(1);}to{transform:translate(3vw,4vh) scale(1.08);}}
+
+/* SHOOTING STAR */
+.shooting-star{position:fixed;top:0;left:0;width:2px;height:2px;background:white;border-radius:50%;pointer-events:none;z-index:2;}
+.shooting-star::after{content:'';position:absolute;top:50%;right:0;width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6));transform:translateY(-50%);}
+
+/* SITE WRAPPER */
+.site-wrapper{position:relative;z-index:10;}
+
+/* NAV */
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 6vw;display:flex;justify-content:space-between;align-items:center;background:rgba(1,2,10,0.4);backdrop-filter:blur(20px);border-bottom:1px solid rgba(74,159,255,0.1);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;letter-spacing:0.05em;color:var(--star-white);}
+.nav-brand span{color:var(--gold-nova);font-style:italic;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.nav-link:hover{color:var(--aurora-cyan);}
+.nav-link svg{width:14px;height:14px;vertical-align:-1px;margin-right:4px;fill:currentColor;transition:fill 0.2s;}
+.nav-link:hover svg{fill:var(--aurora-cyan);}
+
+/* MOBILE MENU */
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;z-index:101;}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--star-white);margin:5px 0;transition:all 0.3s var(--transition-smooth);border-radius:2px;}
+.menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.menu-toggle.active span:nth-child(2){opacity:0;}
+.menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+@media(max-width:900px){
+  .menu-toggle{display:block;}
+  .top-nav .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(1,2,10,0.96);backdrop-filter:blur(30px);flex-direction:column;align-items:center;justify-content:center;gap:36px;z-index:100;}
+  .top-nav .nav-links.open{display:flex;}
+  .top-nav .nav-links .nav-link{font-size:0.9rem;letter-spacing:0.2em;}
+}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 7vw 80px;overflow:hidden;}
+.hero-constellation{position:absolute;inset:0;opacity:0.35;pointer-events:none;}
+.hero-planet{position:absolute;right:6vw;top:12vh;width:340px;height:340px;pointer-events:none;animation:planet-float 8s ease-in-out infinite;}
+@keyframes planet-float{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-18px) rotate(1.5deg);}}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--aurora-cyan);margin-bottom:28px;display:flex;align-items:center;gap:14px;animation:fadeUp 0.8s ease both;}
+.hero-eyebrow::before{content:'';display:block;width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--aurora-cyan));}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7.5rem);font-weight:700;line-height:0.95;color:var(--star-white);margin-bottom:12px;animation:fadeUp 0.8s 0.12s ease both;text-shadow:0 0 80px rgba(74,159,255,0.25);}
+.hero-name .italic-gold{color:var(--gold-nova);font-style:italic;font-weight:300;}
+.hero-title{font-family:'Outfit',sans-serif;font-size:clamp(0.85rem,1.6vw,1.05rem);font-weight:400;letter-spacing:0.14em;color:var(--text-muted);margin-bottom:36px;text-transform:uppercase;animation:fadeUp 0.8s 0.22s ease both;}
+.hero-title strong{color:var(--aurora-blue);font-weight:600;letter-spacing:0.06em;}
+.hero-desc{max-width:580px;font-size:1.06rem;line-height:1.9;color:var(--text-body);margin-bottom:52px;font-weight:300;animation:fadeUp 0.8s 0.32s ease both;}
+.hero-stats{display:flex;gap:52px;flex-wrap:wrap;margin-bottom:52px;animation:fadeUp 0.8s 0.42s ease both;}
+.stat-item{display:flex;flex-direction:column;gap:6px;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--gold-nova);line-height:1;text-shadow:0 0 30px rgba(255,209,102,0.4);}
+.stat-label{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;animation:fadeUp 0.8s 0.52s ease both;}
+.badge{padding:9px 20px;border-radius:40px;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;transition:transform 0.2s,box-shadow 0.2s;}
+.badge:hover{transform:translateY(-2px);}
+.badge-cyan{background:rgba(0,229,212,0.08);border:1px solid rgba(0,229,212,0.3);color:var(--aurora-cyan);}
+.badge-gold{background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.3);color:var(--gold-nova);}
+.badge-blue{background:rgba(74,159,255,0.08);border:1px solid rgba(74,159,255,0.3);color:var(--aurora-blue);}
+.badge-violet{background:rgba(192,132,252,0.08);border:1px solid rgba(192,132,252,0.3);color:var(--aurora-violet);}
+.hero-aurora{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,var(--aurora-blue) 20%,var(--aurora-cyan) 50%,var(--aurora-violet) 80%,transparent 100%);opacity:0.5;filter:blur(1px);}
+
+/* ABOUT */
+.about-strip{position:relative;padding:80px 7vw;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;overflow:hidden;}
+.about-strip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,31,78,0.5) 0%,rgba(26,11,59,0.3) 50%,rgba(5,9,22,0.4) 100%);border-top:1px solid var(--border-star);border-bottom:1px solid var(--border-star);}
+.about-inner{position:relative;z-index:2;}
+.about-text{font-size:1.02rem;line-height:1.95;color:var(--text-body);font-weight:300;}
+.about-text p+p{margin-top:18px;}
+.about-text strong{color:var(--gold-nova);font-weight:500;}
+.expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.expertise-item{padding:18px 20px;background:rgba(10,20,50,0.5);border:1px solid var(--border-star);border-radius:10px;backdrop-filter:blur(10px);transition:border-color 0.3s,transform 0.3s;}
+.expertise-item:hover{border-color:rgba(0,229,212,0.4);transform:translateY(-3px);}
+.ei-icon{font-size:1.5rem;margin-bottom:10px;}
+.ei-title{font-family:'Space Mono',monospace;font-size:0.68rem;font-weight:700;color:var(--aurora-cyan);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.ei-sub{font-size:0.77rem;color:var(--text-muted);line-height:1.5;}
+
+/* SECTIONS */
+.section-wrap{padding:90px 7vw;position:relative;}
+.section-label{font-family:'Space Mono',monospace;font-size:0.63rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--aurora-cyan);margin-bottom:14px;display:flex;align-items:center;gap:14px;}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(0,229,212,0.4),transparent);max-width:180px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--star-white);margin-bottom:56px;line-height:1.1;text-shadow:0 0 60px rgba(74,159,255,0.15);}
+.section-title em{color:var(--gold-nova);font-style:italic;font-weight:300;}
+
+/* CARDS */
+.placements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px;}
+.placement-card{background:var(--card-glass);border:1px solid var(--border-star);border-radius:18px;padding:32px 28px;position:relative;overflow:hidden;backdrop-filter:blur(20px);transition:transform 0.35s cubic-bezier(.22,.9,.36,1),box-shadow 0.35s;}
+.placement-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:18px 18px 0 0;}
+.placement-card::after{content:'';position:absolute;top:-60px;right:-60px;width:160px;height:160px;border-radius:50%;opacity:0.06;filter:blur(30px);pointer-events:none;}
+.placement-card:hover{transform:translateY(-8px);box-shadow:0 30px 70px rgba(0,0,0,0.5),0 0 40px rgba(74,159,255,0.08);}
+.card-opt::before{background:linear-gradient(90deg,var(--aurora-cyan),transparent);}
+.card-stem::before{background:linear-gradient(90deg,var(--gold-nova),transparent);}
+.card-usc::before{background:linear-gradient(90deg,var(--aurora-violet),transparent);}
+.card-opt::after{background:var(--aurora-cyan);}
+.card-stem::after{background:var(--gold-nova);}
+.card-usc::after{background:var(--aurora-violet);}
+.card-type-tag{display:inline-block;padding:5px 14px;border-radius:30px;font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:22px;}
+.tag-opt{background:rgba(0,229,212,0.08);color:var(--aurora-cyan);border:1px solid rgba(0,229,212,0.3);}
+.tag-stem{background:rgba(255,209,102,0.08);color:var(--gold-nova);border:1px solid rgba(255,209,102,0.3);}
+.tag-usc{background:rgba(192,132,252,0.08);color:var(--aurora-violet);border:1px solid rgba(192,132,252,0.3);}
+.candidate-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin-bottom:16px;}
+.av-cyan{background:rgba(0,229,212,0.12);color:var(--aurora-cyan);border:1.5px solid rgba(0,229,212,0.35);}
+.av-gold{background:rgba(255,209,102,0.12);color:var(--gold-nova);border:1.5px solid rgba(255,209,102,0.35);}
+.av-violet{background:rgba(192,132,252,0.12);color:var(--aurora-violet);border:1.5px solid rgba(192,132,252,0.35);}
+.candidate-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--star-white);margin-bottom:4px;letter-spacing:0.02em;}
+.candidate-role{font-size:0.78rem;color:var(--text-muted);margin-bottom:18px;font-weight:300;}
+.placement-detail{display:flex;flex-direction:column;gap:9px;margin-bottom:22px;padding:16px 18px;background:rgba(4,8,20,0.5);border-radius:10px;border:1px solid rgba(255,255,255,0.05);}
+.pd-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.pd-key{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);flex-shrink:0;}
+.pd-val{font-size:0.82rem;font-weight:500;color:var(--star-white);text-align:right;}
+.pd-val.glow-cyan{color:var(--aurora-cyan);text-shadow:0 0 10px rgba(0,229,212,0.4);}
+.pd-val.glow-gold{color:var(--gold-nova);text-shadow:0 0 10px rgba(255,209,102,0.4);}
+.pd-val.glow-violet{color:var(--aurora-violet);text-shadow:0 0 10px rgba(192,132,252,0.4);}
+.review-text{font-family:'Cormorant Garamond',serif;font-size:0.98rem;line-height:1.8;color:#7E9CC0;font-style:italic;border-left:2px solid var(--gold-nova);padding-left:16px;margin-bottom:18px;}
+.review-meta{display:flex;align-items:center;gap:10px;}
+.stars{font-size:0.78rem;letter-spacing:3px;}
+.stars-cyan{color:var(--aurora-cyan);}
+.stars-gold{color:var(--gold-nova);}
+.stars-violet{color:var(--aurora-violet);}
+.review-date{font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--text-muted);letter-spacing:0.06em;}
+
+/* TESTIMONIALS */
+.testimonial-section{position:relative;padding:90px 7vw;overflow:hidden;}
+.testimonial-section::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(13,31,78,0.3) 30%,rgba(26,11,59,0.25) 70%,transparent 100%);pointer-events:none;}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px;margin-top:56px;position:relative;z-index:2;}
+.testimonial-card{padding:30px 28px;background:rgba(8,13,31,0.7);border:1px solid var(--border-star);border-radius:16px;backdrop-filter:blur(20px);transition:transform 0.3s,border-color 0.3s;position:relative;overflow:hidden;}
+.testimonial-card::before{content:'';position:absolute;top:-40px;left:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(74,159,255,0.07) 0%,transparent 70%);pointer-events:none;}
+.testimonial-card:hover{transform:translateY(-5px);border-color:rgba(74,159,255,0.35);}
+.t-quote-mark{font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--aurora-blue);line-height:0.8;margin-bottom:14px;opacity:0.5;}
+.t-text{font-size:0.9rem;line-height:1.82;color:var(--text-body);margin-bottom:22px;font-weight:300;}
+.t-author{display:flex;align-items:center;gap:12px;}
+.t-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-weight:700;flex-shrink:0;}
+.t-name{font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:600;color:var(--star-white);}
+.t-role{font-size:0.72rem;color:var(--text-muted);margin-top:2px;}
+
+/* PROCESS */
+.process-section{padding:90px 7vw;position:relative;}
+.process-row{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--border-star);border-radius:18px;overflow:hidden;margin-top:56px;position:relative;}
+.process-row::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--aurora-blue),var(--aurora-cyan),var(--aurora-violet));opacity:0.6;}
+.process-step{padding:36px 26px;border-right:1px solid var(--border-star);background:rgba(8,13,31,0.6);backdrop-filter:blur(10px);transition:background 0.3s;}
+.process-step:last-child{border-right:none;}
+.process-step:hover{background:rgba(13,31,78,0.6);}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(74,159,255,0.1);line-height:1;margin-bottom:14px;}
+.step-title{font-family:'Space Mono',monospace;font-size:0.7rem;font-weight:700;color:var(--aurora-cyan);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.step-desc{font-size:0.8rem;line-height:1.68;color:var(--text-muted);}
+
+/* FOOTER */
+footer{padding:60px 7vw 40px;position:relative;}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--aurora-blue) 30%,var(--aurora-cyan) 60%,var(--aurora-violet) 80%,transparent);opacity:0.3;}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--star-white);}
+.footer-brand span{color:var(--gold-nova);font-style:italic;}
+.footer-sub{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--text-muted);margin-top:6px;letter-spacing:0.08em;}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;}
+.footer-link{font-family:'Space Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.footer-link:hover{color:var(--aurora-cyan);}
+.footer-copy{font-family:'Space Mono',monospace;font-size:0.6rem;color:rgba(90,123,168,0.5);letter-spacing:0.06em;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s var(--transition-smooth),transform 0.8s var(--transition-smooth);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+.reveal-delay-5{transition-delay:0.5s;}
+
+/* SECTION DIVIDER */
+.section-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent 0%,var(--aurora-blue) 20%,var(--aurora-cyan) 50%,var(--aurora-violet) 80%,transparent 100%);opacity:0.2;margin:0;}
+
+/* CONTACT SECTION */
+.contact-section{position:relative;padding:100px 7vw;text-align:center;overflow:hidden;}
+.contact-section::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(13,31,78,0.4) 40%,rgba(26,11,59,0.3) 70%,transparent 100%);pointer-events:none;}
+.contact-inner{position:relative;z-index:2;max-width:700px;margin:0 auto;}
+.contact-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:var(--star-white);margin-bottom:18px;line-height:1.1;text-shadow:0 0 80px rgba(74,159,255,0.2);}
+.contact-heading em{color:var(--gold-nova);font-style:italic;font-weight:300;}
+.contact-sub{font-size:1.06rem;color:var(--text-body);line-height:1.85;margin-bottom:48px;font-weight:300;}
+.contact-links{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:36px;}
+.contact-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:60px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.35s var(--transition-smooth);position:relative;overflow:hidden;}
+.contact-btn::before{content:'';position:absolute;inset:0;border-radius:60px;opacity:0;transition:opacity 0.35s;}
+.contact-btn:hover::before{opacity:1;}
+.contact-btn:hover{transform:translateY(-3px);}
+.contact-btn svg{width:16px;height:16px;fill:currentColor;flex-shrink:0;}
+.btn-email{background:rgba(0,229,212,0.08);border:1px solid rgba(0,229,212,0.35);color:var(--aurora-cyan);box-shadow:0 0 0 rgba(0,229,212,0);}
+.btn-email:hover{box-shadow:0 8px 32px rgba(0,229,212,0.2);border-color:rgba(0,229,212,0.6);}
+.btn-email::before{background:linear-gradient(135deg,rgba(0,229,212,0.12),rgba(0,229,212,0.04));}
+.btn-linkedin{background:rgba(74,159,255,0.08);border:1px solid rgba(74,159,255,0.35);color:var(--aurora-blue);box-shadow:0 0 0 rgba(74,159,255,0);}
+.btn-linkedin:hover{box-shadow:0 8px 32px rgba(74,159,255,0.2);border-color:rgba(74,159,255,0.6);}
+.btn-linkedin::before{background:linear-gradient(135deg,rgba(74,159,255,0.12),rgba(74,159,255,0.04));}
+.btn-website{background:rgba(192,132,252,0.08);border:1px solid rgba(192,132,252,0.35);color:var(--aurora-violet);box-shadow:0 0 0 rgba(192,132,252,0);}
+.btn-website:hover{box-shadow:0 8px 32px rgba(192,132,252,0.2);border-color:rgba(192,132,252,0.6);}
+.btn-website::before{background:linear-gradient(135deg,rgba(192,132,252,0.12),rgba(192,132,252,0.04));}
+.contact-note{font-family:'Space Mono',monospace;font-size:0.63rem;color:var(--text-muted);letter-spacing:0.1em;}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;border-radius:50%;background:rgba(10,20,50,0.7);border:1px solid var(--border-star);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:90;opacity:0;transform:translateY(20px);transition:all 0.35s var(--transition-smooth);pointer-events:none;}
+.scroll-top.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+.scroll-top:hover{border-color:var(--aurora-cyan);background:rgba(0,229,212,0.1);transform:translateY(-3px);}
+.scroll-top svg{width:18px;height:18px;fill:var(--text-muted);transition:fill 0.2s;}
+.scroll-top:hover svg{fill:var(--aurora-cyan);}
+
+/* ENHANCED CARD INTERACTIONS */
+.placement-card{transition:transform 0.45s var(--transition-smooth),box-shadow 0.45s var(--transition-smooth),border-color 0.35s;}
+.placement-card:hover{border-color:rgba(74,159,255,0.3);}
+.testimonial-card{transition:transform 0.35s var(--transition-smooth),border-color 0.35s,box-shadow 0.35s;}
+.testimonial-card:hover{box-shadow:0 20px 50px rgba(0,0,0,0.4),0 0 30px rgba(74,159,255,0.06);}
+.expertise-item{transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;}
+.expertise-item:hover{box-shadow:0 12px 30px rgba(0,0,0,0.3);}
+.process-step{transition:background 0.3s,transform 0.2s;}
+.process-step:hover .step-num{color:rgba(74,159,255,0.25);}
+
+/* ENHANCED FOOTER */
+.footer-social{display:flex;gap:14px;align-items:center;}
+.footer-social-link{width:38px;height:38px;border-radius:50%;background:rgba(10,20,50,0.5);border:1px solid var(--border-star);display:flex;align-items:center;justify-content:center;transition:all 0.3s var(--transition-smooth);text-decoration:none;}
+.footer-social-link:hover{border-color:var(--aurora-cyan);background:rgba(0,229,212,0.08);transform:translateY(-3px);}
+.footer-social-link svg{width:16px;height:16px;fill:var(--text-muted);transition:fill 0.2s;}
+.footer-social-link:hover svg{fill:var(--aurora-cyan);}
+
+/* NAV SCROLL STATE */
+.top-nav{transition:background 0.3s,border-color 0.3s,padding 0.3s;}
+.top-nav.scrolled{padding:14px 6vw;background:rgba(1,2,10,0.85);border-bottom-color:rgba(74,159,255,0.2);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:900px){
+  .about-strip{grid-template-columns:1fr;gap:40px;}
+  .process-row{grid-template-columns:1fr 1fr;}
+  .process-step{border-right:none;border-bottom:1px solid var(--border-star);}
+  .hero-planet{width:180px;height:180px;top:auto;bottom:10vh;right:4vw;opacity:0.35;}
+  .contact-links{flex-direction:column;align-items:center;}
+  .contact-btn{width:100%;max-width:320px;justify-content:center;}
+}
+@media(max-width:600px){
+  .process-row{grid-template-columns:1fr;}
+  .hero-stats{gap:30px;}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:24px;}
+  .footer-links{flex-direction:column;gap:14px;}
+  .scroll-top{bottom:20px;right:20px;width:40px;height:40px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="space-canvas"></canvas>
+<div class="nebula-layer nebula-1"></div>
+<div class="nebula-layer nebula-2"></div>
+<div class="nebula-layer nebula-3"></div>
+
+<div class="site-wrapper">
+
+<!-- NAV -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-brand">Keval <span>Mothaliya</span></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#placements" class="nav-link">Placements</a>
+    <a href="#testimonials" class="nav-link">Reviews</a>
+    <a href="#process" class="nav-link">Process</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="https://www.linkedin.com/in/keval9927/" target="_blank" rel="noopener" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+    <a href="https://axiscareers.us" target="_blank" rel="noopener" class="nav-link">Axis Careers ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Constellation SVG -->
+  <svg class="hero-constellation" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <line x1="900" y1="120" x2="1050" y2="200" stroke="#4A9FFF" stroke-width="0.5" opacity="0.4"/>
+    <line x1="1050" y1="200" x2="1180" y2="150" stroke="#4A9FFF" stroke-width="0.5" opacity="0.4"/>
+    <line x1="1180" y1="150" x2="1300" y2="250" stroke="#4A9FFF" stroke-width="0.5" opacity="0.4"/>
+    <line x1="900" y1="120" x2="850" y2="280" stroke="#00E5D4" stroke-width="0.5" opacity="0.3"/>
+    <line x1="850" y1="280" x2="1050" y2="200" stroke="#00E5D4" stroke-width="0.5" opacity="0.3"/>
+    <line x1="1050" y1="200" x2="1100" y2="380" stroke="#4A9FFF" stroke-width="0.5" opacity="0.3"/>
+    <line x1="1300" y1="250" x2="1350" y2="400" stroke="#C084FC" stroke-width="0.5" opacity="0.3"/>
+    <line x1="100" y1="60" x2="220" y2="110" stroke="#4A9FFF" stroke-width="0.4" opacity="0.25"/>
+    <line x1="220" y1="110" x2="180" y2="230" stroke="#00E5D4" stroke-width="0.4" opacity="0.2"/>
+    <line x1="180" y1="230" x2="80" y2="200" stroke="#4A9FFF" stroke-width="0.4" opacity="0.2"/>
+    <circle cx="900" cy="120" r="2.5" fill="#4A9FFF" opacity="0.9"/>
+    <circle cx="1050" cy="200" r="2" fill="#4A9FFF" opacity="0.8"/>
+    <circle cx="1180" cy="150" r="3" fill="white" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="1300" cy="250" r="1.5" fill="#00E5D4" opacity="0.8"/>
+    <circle cx="850" cy="280" r="2" fill="#4A9FFF" opacity="0.7"/>
+    <circle cx="1100" cy="380" r="1.5" fill="#C084FC" opacity="0.8"/>
+    <circle cx="1350" cy="400" r="2" fill="#C084FC" opacity="0.7"/>
+    <circle cx="100" cy="60" r="2" fill="white" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="220" cy="110" r="1.5" fill="#4A9FFF" opacity="0.7"/>
+    <circle cx="180" cy="230" r="2" fill="#00E5D4" opacity="0.7"/>
+    <circle cx="400" cy="50" r="1" fill="white" opacity="0.6"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="650" cy="90" r="1.5" fill="white" opacity="0.5"/>
+    <circle cx="750" cy="40" r="1" fill="#4A9FFF" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="560" cy="180" r="1" fill="white" opacity="0.4"/>
+    <circle cx="1200" cy="500" r="1.5" fill="white" opacity="0.5"><animate attributeName="opacity" values="0.5;0.1;0.5" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="300" cy="700" r="1.5" fill="#00E5D4" opacity="0.4"/>
+    <circle cx="500" cy="650" r="1" fill="white" opacity="0.5"/>
+  </svg>
+
+  <!-- PLANET SVG -->
+  <div class="hero-planet">
+    <svg viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="pG" cx="38%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#2563EB"/>
+          <stop offset="35%" stop-color="#1E40AF"/>
+          <stop offset="65%" stop-color="#1E3A8A"/>
+          <stop offset="100%" stop-color="#0A1628"/>
+        </radialGradient>
+        <radialGradient id="atmG" cx="50%" cy="50%" r="50%">
+          <stop offset="60%" stop-color="transparent"/>
+          <stop offset="85%" stop-color="rgba(74,159,255,0.15)"/>
+          <stop offset="100%" stop-color="rgba(74,159,255,0.35)"/>
+        </radialGradient>
+        <radialGradient id="shG" cx="35%" cy="30%" r="40%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <linearGradient id="rG1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(255,209,102,0)"/>
+          <stop offset="20%" stop-color="rgba(255,209,102,0.55)"/>
+          <stop offset="50%" stop-color="rgba(201,151,74,0.75)"/>
+          <stop offset="80%" stop-color="rgba(255,209,102,0.55)"/>
+          <stop offset="100%" stop-color="rgba(255,209,102,0)"/>
+        </linearGradient>
+        <linearGradient id="rG2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(0,229,212,0)"/>
+          <stop offset="25%" stop-color="rgba(0,229,212,0.35)"/>
+          <stop offset="50%" stop-color="rgba(0,229,212,0.5)"/>
+          <stop offset="75%" stop-color="rgba(0,229,212,0.35)"/>
+          <stop offset="100%" stop-color="rgba(0,229,212,0)"/>
+        </linearGradient>
+        <filter id="gP"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="gR"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="pC"><circle cx="170" cy="170" r="110"/></clipPath>
+      </defs>
+      <!-- Glow -->
+      <circle cx="170" cy="175" r="135" fill="none" stroke="rgba(74,159,255,0.15)" stroke-width="25" filter="url(#gP)"/>
+      <!-- Back rings -->
+      <ellipse cx="170" cy="175" rx="165" ry="28" fill="none" stroke="url(#rG1)" stroke-width="10" opacity="0.55" filter="url(#gR)"/>
+      <ellipse cx="170" cy="175" rx="148" ry="22" fill="none" stroke="url(#rG2)" stroke-width="5" opacity="0.45"/>
+      <!-- Planet -->
+      <circle cx="170" cy="170" r="110" fill="url(#pG)"/>
+      <!-- Surface detail clipped -->
+      <g clip-path="url(#pC)">
+        <ellipse cx="140" cy="150" rx="45" ry="28" fill="rgba(30,80,180,0.5)" transform="rotate(-20 140 150)"/>
+        <ellipse cx="200" cy="190" rx="35" ry="22" fill="rgba(37,99,235,0.4)" transform="rotate(15 200 190)"/>
+        <ellipse cx="155" cy="210" rx="30" ry="16" fill="rgba(29,78,216,0.45)" transform="rotate(-10 155 210)"/>
+        <ellipse cx="115" cy="180" rx="20" ry="30" fill="rgba(30,64,175,0.35)" transform="rotate(30 115 180)"/>
+        <ellipse cx="170" cy="135" rx="105" ry="8" fill="rgba(147,197,253,0.12)"/>
+        <ellipse cx="170" cy="175" rx="100" ry="6" fill="rgba(147,197,253,0.1)"/>
+        <ellipse cx="170" cy="215" rx="95" ry="5" fill="rgba(147,197,253,0.08)"/>
+        <ellipse cx="170" cy="75" rx="42" ry="18" fill="rgba(220,240,255,0.15)"/>
+        <circle cx="170" cy="170" r="110" fill="url(#shG)"/>
+      </g>
+      <!-- Atmosphere -->
+      <circle cx="170" cy="170" r="110" fill="none" stroke="rgba(147,197,253,0.3)" stroke-width="1.5"/>
+      <circle cx="170" cy="170" r="114" fill="url(#atmG)"/>
+      <!-- Front ring halves -->
+      <ellipse cx="170" cy="175" rx="165" ry="28" fill="none" stroke="url(#rG1)" stroke-width="10" opacity="0.85" filter="url(#gR)" stroke-dasharray="520 520" style="clip-path:inset(50% 0 0 0)"/>
+      <ellipse cx="170" cy="175" rx="148" ry="22" fill="none" stroke="url(#rG2)" stroke-width="5" opacity="0.75" stroke-dasharray="466 466" style="clip-path:inset(50% 0 0 0)"/>
+      <!-- Stars around planet -->
+      <circle cx="50" cy="60" r="1.5" fill="white" opacity="0.8"><animate attributeName="opacity" values="0.8;0.3;0.8" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="295" cy="80" r="1" fill="white" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.5s" repeatCount="indefinite"/></circle>
+      <circle cx="30" cy="240" r="1.5" fill="#4A9FFF" opacity="0.6"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="310" cy="290" r="1" fill="#00E5D4" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="260" cy="40" r="2" fill="white" opacity="0.5"><animate attributeName="opacity" values="0.5;0.15;0.5" dur="5s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow">Portfolio · Axis Careers LLC · axiscareers.us</div>
+  <h1 class="hero-name">Keval<br><span class="italic-gold">Mothaliya</span></h1>
+  <div class="hero-title">Business Development Executive · <strong>Axis Careers LLC</strong></div>
+  <p class="hero-desc">Connecting exceptional talent with leading employers across the United States and Canada. Specializing in OPT, STEM-OPT, and US Citizen placements — bridging international graduates and American professionals into high-impact technology and engineering roles.</p>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">150+</span><span class="stat-label">Candidates Placed</span></div>
+    <div class="stat-item"><span class="stat-num">92%</span><span class="stat-label">Placement Rate</span></div>
+    <div class="stat-item"><span class="stat-num">USA+CA</span><span class="stat-label">Dual Market</span></div>
+    <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Years Experience</span></div>
+  </div>
+  <div class="hero-badges">
+    <span class="badge badge-cyan">OPT Placements</span>
+    <span class="badge badge-gold">STEM-OPT Specialist</span>
+    <span class="badge badge-violet">USC Candidates</span>
+    <span class="badge badge-blue">IT &amp; Engineering</span>
+    <span class="badge badge-cyan">US &amp; Canada Markets</span>
+  </div>
+  <div class="hero-aurora"></div>
+</section>
+
+<!-- ABOUT -->
+<div class="section-divider"></div>
+<div class="about-strip" id="about">
+  <div class="about-inner reveal">
+    <div class="section-label">About</div>
+    <div class="about-text">
+      <p>Keval Mothaliya is a results-driven <strong>Business Development Executive</strong> at Axis Careers LLC, one of North America's growing staffing agencies servicing both the <strong>US and Canadian markets</strong>. With a deep understanding of work authorization pathways, Keval specializes in placing F-1 OPT, STEM-OPT extension, and US Citizen candidates.</p>
+      <p>His approach combines <strong>industry-specific sourcing</strong>, compliance-first candidate screening, and strong employer relationships built across multiple verticals — from Fortune 500 technology firms to mid-market product companies in New York, Chicago, Toronto, Dallas, San Jose, and Vancouver.</p>
+      <p>Keval has developed a particular reputation for successfully navigating the nuanced requirements of <strong>Indian national candidates</strong> pursuing work authorization in North America, guiding them through OPT timelines, STEM extensions, and long-term H-1B sponsorship pathways.</p>
+    </div>
+  </div>
+  <div class="about-inner reveal reveal-delay-2">
+    <div class="expertise-grid">
+      <div class="expertise-item"><div class="ei-icon">🎓</div><div class="ei-title">OPT Placements</div><div class="ei-sub">F-1 Optional Practical Training · Active EAD holders</div></div>
+      <div class="expertise-item"><div class="ei-icon">🔬</div><div class="ei-title">STEM-OPT</div><div class="ei-sub">24-month STEM extensions · E-Verify employer matching</div></div>
+      <div class="expertise-item"><div class="ei-icon">🇺🇸</div><div class="ei-title">USC / GC</div><div class="ei-sub">US Citizens &amp; Green Card holders · No sponsorship needed</div></div>
+      <div class="expertise-item"><div class="ei-icon">🍁</div><div class="ei-title">Canada Market</div><div class="ei-sub">PGWP · LMIA-exempt roles · Toronto &amp; Vancouver</div></div>
+      <div class="expertise-item"><div class="ei-icon">💻</div><div class="ei-title">Tech &amp; Engineering</div><div class="ei-sub">Java · Python · Data Engineering · Cloud · QA</div></div>
+      <div class="expertise-item"><div class="ei-icon">📈</div><div class="ei-title">Compliance Focus</div><div class="ei-sub">I-983 support · DSO coordination · Timeline management</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLACEMENTS -->
+<div class="section-divider"></div>
+<section class="section-wrap" id="placements">
+  <div class="section-label reveal">Candidate Portfolio</div>
+  <h2 class="section-title reveal">Successful <em>Placements</em></h2>
+  <div class="placements-grid">
+
+    <div class="placement-card card-opt reveal">
+      <span class="card-type-tag tag-opt">OPT · USA</span>
+      <div class="candidate-avatar av-cyan">PR</div>
+      <div class="candidate-name">Priya Raghunathan</div>
+      <div class="candidate-role">MS Computer Science · University of Illinois Chicago</div>
+      <div class="placement-detail">
+        <div class="pd-row"><span class="pd-key">Role</span><span class="pd-val">Java Backend Developer</span></div>
+        <div class="pd-row"><span class="pd-key">Employer</span><span class="pd-val">TechNova Solutions, Chicago IL</span></div>
+        <div class="pd-row"><span class="pd-key">Duration</span><span class="pd-val glow-cyan">12-Month OPT Contract</span></div>
+        <div class="pd-row"><span class="pd-key">Auth</span><span class="pd-val">F-1 OPT · Active EAD</span></div>
+      </div>
+      <div class="review-text">"Keval was incredibly patient in explaining how OPT works for my first US job. He found me a role that matched my Java skills perfectly and was very supportive throughout the entire process. I feel truly settled now!"</div>
+      <div class="review-meta"><span class="stars stars-cyan">★★★★★</span><span class="review-date">Placed · March 2024</span></div>
+    </div>
+
+    <div class="placement-card card-stem reveal reveal-delay-1">
+      <span class="card-type-tag tag-stem">STEM-OPT · USA</span>
+      <div class="candidate-avatar av-gold">AV</div>
+      <div class="candidate-name">Arjun Venkatesh</div>
+      <div class="candidate-role">MS Data Science · Northeastern University</div>
+      <div class="placement-detail">
+        <div class="pd-row"><span class="pd-key">Role</span><span class="pd-val">Data Engineer — AWS</span></div>
+        <div class="pd-row"><span class="pd-key">Employer</span><span class="pd-val">Quantify Analytics, New York NY</span></div>
+        <div class="pd-row"><span class="pd-key">Duration</span><span class="pd-val glow-gold">24-Month STEM Extension</span></div>
+        <div class="pd-row"><span class="pd-key">Auth</span><span class="pd-val">STEM-OPT · E-Verify Employer</span></div>
+      </div>
+      <div class="review-text">"I was nervous about finding an E-Verify employer willing to take on STEM-OPT candidates. Keval understood my background deeply and connected me with a top-tier data engineering role. His communication is very clear and professional."</div>
+      <div class="review-meta"><span class="stars stars-gold">★★★★★</span><span class="review-date">Placed · January 2024</span></div>
+    </div>
+
+    <div class="placement-card card-usc reveal reveal-delay-2">
+      <span class="card-type-tag tag-usc">USC · USA</span>
+      <div class="candidate-avatar av-violet">SP</div>
+      <div class="candidate-name">Sneha Patel</div>
+      <div class="candidate-role">BS Information Systems · Purdue University</div>
+      <div class="placement-detail">
+        <div class="pd-row"><span class="pd-key">Role</span><span class="pd-val">Business Analyst · Salesforce</span></div>
+        <div class="pd-row"><span class="pd-key">Employer</span><span class="pd-val">CoreLogic Partners, Dallas TX</span></div>
+        <div class="pd-row"><span class="pd-key">Duration</span><span class="pd-val glow-violet">Full-Time Permanent</span></div>
+        <div class="pd-row"><span class="pd-key">Auth</span><span class="pd-val">US Citizen · No Sponsorship</span></div>
+      </div>
+      <div class="review-text">"Even as a USC candidate, the market can be competitive. Keval took the time to properly position my Salesforce skills and prepared me thoroughly for interviews. Within 3 weeks I had two offers to compare — incredible service!"</div>
+      <div class="review-meta"><span class="stars stars-violet">★★★★★</span><span class="review-date">Placed · November 2023</span></div>
+    </div>
+
+    <div class="placement-card card-stem reveal">
+      <span class="card-type-tag tag-stem">STEM-OPT · Canada</span>
+      <div class="candidate-avatar av-gold">RD</div>
+      <div class="candidate-name">Rohan Desai</div>
+      <div class="candidate-role">MS Software Engineering · ASU · PGWP (Canada)</div>
+      <div class="placement-detail">
+        <div class="pd-row"><span class="pd-key">Role</span><span class="pd-val">Full Stack Engineer (React/Node)</span></div>
+        <div class="pd-row"><span class="pd-key">Employer</span><span class="pd-val">MapleStack Inc., Toronto ON</span></div>
+        <div class="pd-row"><span class="pd-key">Duration</span><span class="pd-val glow-gold">18-Month Contract-to-Hire</span></div>
+        <div class="pd-row"><span class="pd-key">Auth</span><span class="pd-val">STEM-OPT (US) / PGWP (Canada)</span></div>
+      </div>
+      <div class="review-text">"I had dual work authorization — OPT in the US and PGWP in Canada — and wasn't sure which market to pursue. Keval mapped out both options clearly and ultimately found me an excellent role in Toronto with a path to permanent residency."</div>
+      <div class="review-meta"><span class="stars stars-gold">★★★★★</span><span class="review-date">Placed · August 2024</span></div>
+    </div>
+
+    <div class="placement-card card-opt reveal reveal-delay-1">
+      <span class="card-type-tag tag-opt">OPT · USA</span>
+      <div class="candidate-avatar av-cyan">NK</div>
+      <div class="candidate-name">Nidhi Kulkarni</div>
+      <div class="candidate-role">MS Electrical Engineering · Texas A&amp;M University</div>
+      <div class="placement-detail">
+        <div class="pd-row"><span class="pd-key">Role</span><span class="pd-val">Embedded Systems Engineer</span></div>
+        <div class="pd-row"><span class="pd-key">Employer</span><span class="pd-val">Innovatek Hardware, Austin TX</span></div>
+        <div class="pd-row"><span class="pd-key">Duration</span><span class="pd-val glow-cyan">12-Month OPT · STEM Eligible</span></div>
+        <div class="pd-row"><span class="pd-key">Auth</span><span class="pd-val">F-1 OPT · Active EAD</span></div>
+      </div>
+      <div class="review-text">"Getting a job in hardware and embedded systems on OPT is extremely difficult. Most recruiters gave up on me. Keval specifically targeted E-Verify hardware firms and landed me an interview within days. Forever grateful for his dedication!"</div>
+      <div class="review-meta"><span class="stars stars-cyan">★★★★★</span><span class="review-date">Placed · May 2024</span></div>
+    </div>
+
+    <div class="placement-card card-usc reveal reveal-delay-2">
+      <span class="card-type-tag tag-usc">USC · Canada</span>
+      <div class="candidate-avatar av-violet">VK</div>
+      <div class="candidate-name">Vikram Krishnaswamy</div>
+      <div class="candidate-role">MBA Finance · University of Michigan · US Citizen</div>
+      <div class="placement-detail">
+        <div class="pd-row"><span class="pd-key">Role</span><span class="pd-val">Financial Analyst · FinTech</span></div>
+        <div class="pd-row"><span class="pd-key">Employer</span><span class="pd-val">NorthCapital Finance, Vancouver BC</span></div>
+        <div class="pd-row"><span class="pd-key">Duration</span><span class="pd-val glow-violet">Full-Time · Relocated to Canada</span></div>
+        <div class="pd-row"><span class="pd-key">Auth</span><span class="pd-val">TN Visa (CUSMA) · USC</span></div>
+      </div>
+      <div class="review-text">"I wanted to explore opportunities in Vancouver and Keval helped me understand TN visa options as a US citizen moving to Canada. He found me a FinTech analyst role and guided me on every step of the cross-border process. World-class service!"</div>
+      <div class="review-meta"><span class="stars stars-violet">★★★★★</span><span class="review-date">Placed · October 2024</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="section-divider"></div>
+<section class="testimonial-section" id="testimonials">
+  <div class="section-label reveal">Client Testimonials</div>
+  <h2 class="section-title reveal">What <em>Candidates Say</em></h2>
+  <div class="testimonial-grid">
+
+    <div class="testimonial-card reveal">
+      <div class="t-quote-mark">"</div>
+      <div class="t-text">Keval has an in-depth understanding of the struggles Indian students face on OPT — the uncertainty, the tight timelines, the fear of gaps. He approached my situation with empathy and found me a role before my OPT start date. I can't thank him enough.</div>
+      <div class="t-author">
+        <div class="t-av av-cyan">AM</div>
+        <div><div class="t-name">Ananya Mehta</div><div class="t-role">Software Developer · San Jose, CA · OPT</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="t-quote-mark">"</div>
+      <div class="t-text">I was placed by Keval on my STEM-OPT extension at a company with structured H-1B sponsorship. He matched not just the role but the long-term visa pathway I needed. Very strategic recruiter — thinks beyond just the immediate placement.</div>
+      <div class="t-author">
+        <div class="t-av av-gold">SG</div>
+        <div><div class="t-name">Siddharth Gupta</div><div class="t-role">Cloud Architect · New York, NY · STEM-OPT</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="t-quote-mark">"</div>
+      <div class="t-text">Being born in India and naturalizing as a US citizen, I still faced implicit bias in hiring. Keval's professional network and his way of positioning candidates was outstanding — he highlighted my skills front and center. Hired at a Fortune 500!</div>
+      <div class="t-author">
+        <div class="t-av av-violet">DS</div>
+        <div><div class="t-name">Deepa Srinivasan</div><div class="t-role">Data Scientist · Seattle, WA · US Citizen</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="t-quote-mark">"</div>
+      <div class="t-text">Keval helped me find a contract in Toronto on my PGWP after studying in the US. Cross-border placements are complicated but he handled everything smoothly. If you're an Indian student figuring out Canada vs USA, speak to him first!</div>
+      <div class="t-author">
+        <div class="t-av av-cyan">KM</div>
+        <div><div class="t-name">Kavya Murthy</div><div class="t-role">QA Automation Engineer · Toronto, ON · PGWP</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="t-quote-mark">"</div>
+      <div class="t-text">After being rejected by multiple recruiters who said "we don't work with OPT," Keval was a breath of fresh air. He specifically works with OPT candidates and knows exactly which companies to target. Placed me within 3 weeks. Absolute gem!</div>
+      <div class="t-author">
+        <div class="t-av av-gold">RP</div>
+        <div><div class="t-name">Rahul Pillai</div><div class="t-role">DevOps Engineer · Austin, TX · STEM-OPT</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="t-quote-mark">"</div>
+      <div class="t-text">Keval's transparency stood out — always honest about timelines, employer expectations, and visa requirements. No false promises. Just real guidance and real results. He placed my cousin too, which says everything about his quality!</div>
+      <div class="t-author">
+        <div class="t-av av-violet">IS</div>
+        <div><div class="t-name">Ishita Shah</div><div class="t-role">BI Analyst · Chicago, IL · OPT</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div class="section-divider"></div>
+<section class="process-section" id="process">
+  <div class="section-label reveal">How It Works</div>
+  <h2 class="section-title reveal">The <em>Placement Process</em></h2>
+  <div class="process-row reveal">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title">Profile Review</div><div class="step-desc">Comprehensive evaluation of education, skills, work authorization timeline, and career goals. Understanding your OPT/STEM end dates and H-1B aspirations.</div></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title">Market Targeting</div><div class="step-desc">Identifying E-Verify employers in the US or LMIA-exempt roles in Canada that align with your skill set and authorization type. No wasted applications.</div></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title">Resume &amp; Prep</div><div class="step-desc">ATS-optimized resume positioning. Mock interviews, technical coaching, and compensation benchmarking tailored to your target market.</div></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title">Submission</div><div class="step-desc">Active candidate advocacy with hiring managers. Keval stays involved through every round — not just the initial submission.</div></div>
+    <div class="process-step"><div class="step-num">05</div><div class="step-title">Offer &amp; Onboard</div><div class="step-desc">Offer negotiation support, I-983 compliance guidance for STEM-OPT, and post-placement check-ins to ensure a smooth start.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="section-divider"></div>
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal" style="justify-content:center;">Get In Touch</div>
+    <h2 class="contact-heading reveal">Let's <em>Connect</em></h2>
+    <p class="contact-sub reveal">Whether you're a candidate looking for your next opportunity or an employer seeking exceptional talent — reach out and let's start a conversation.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:keval@axiscareers.us" class="contact-btn btn-email">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        keval@axiscareers.us
+      </a>
+      <a href="https://www.linkedin.com/in/keval9927/" target="_blank" rel="noopener" class="contact-btn btn-linkedin">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="https://axiscareers.us" target="_blank" rel="noopener" class="contact-btn btn-website">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        axiscareers.us
+      </a>
+    </div>
+    <p class="contact-note reveal">Available for consultations across USA &amp; Canada time zones</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="section-divider"></div>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Keval <span>Mothaliya</span></div>
+      <div class="footer-sub">Business Development Executive · Axis Careers LLC</div>
+    </div>
+    <div class="footer-social">
+      <a href="mailto:keval@axiscareers.us" class="footer-social-link" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/keval9927/" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://axiscareers.us" target="_blank" rel="noopener" class="footer-social-link" aria-label="Axis Careers" title="Axis Careers">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy">&copy; 2025 Axis Careers LLC. All rights reserved. Serving USA &amp; Canada.</div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+</div><!-- /site-wrapper -->
+
+<script>
+/* CURSOR */
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+let rx=0,ry=0;
+(function ar(){rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ar);})();
+
+/* MOBILE MENU */
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+  menuToggle.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('.nav-link').forEach(link=>{
+  link.addEventListener('click',()=>{
+    menuToggle.classList.remove('active');
+    navLinks.classList.remove('open');
+  });
+});
+
+/* NAV SCROLL */
+const topNav=document.getElementById('topNav');
+window.addEventListener('scroll',()=>{
+  topNav.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* SCROLL REVEAL */
+const revealEls=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+/* SCROLL TO TOP */
+const scrollTopBtn=document.getElementById('scrollTop');
+window.addEventListener('scroll',()=>{
+  scrollTopBtn.classList.toggle('visible',window.scrollY>500);
+},{passive:true});
+scrollTopBtn.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});});
+
+/* STAR CANVAS */
+const canvas=document.getElementById('space-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',()=>{resize();initStars();});
+function initStars(){
+  stars=[];
+  const n=Math.floor((W*H)/3800);
+  for(let i=0;i<n;i++){
+    const sz=Math.random()<0.04?Math.random()*2+1.5:Math.random()*1.1+0.2;
+    const h=Math.random()<0.3?(Math.random()<0.5?200:260):0;
+    const s=h?Math.floor(Math.random()*40+20):0;
+    stars.push({x:Math.random()*W,y:Math.random()*H,size:sz,base:Math.random()*0.7+0.2,op:0,sp:Math.random()*0.02+0.005,off:Math.random()*Math.PI*2,col:`hsl(${h},${s}%,${90+Math.floor(Math.random()*10)}%)`});
+  }
+}
+initStars();
+let fr=0;
+function draw(){
+  ctx.clearRect(0,0,W,H);fr++;
+  for(const s of stars){
+    s.op=s.base*(0.55+0.45*Math.sin(fr*s.sp+s.off));
+    ctx.save();ctx.globalAlpha=s.op;
+    if(s.size>1.5){const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.size*2.5);g.addColorStop(0,s.col);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.size*2.5,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* SHOOTING STARS */
+function shoot(){
+  const el=document.createElement('div');el.className='shooting-star';
+  const sx=Math.random()*W,sy=Math.random()*(H*0.4);
+  el.style.cssText=`left:${sx}px;top:${sy}px;opacity:0;`;
+  document.body.appendChild(el);
+  const angle=28+Math.random()*24,dist=180+Math.random()*320;
+  const dx=Math.cos(angle*Math.PI/180)*dist,dy=Math.sin(angle*Math.PI/180)*dist;
+  let t0=null;const dur=500+Math.random()*500;
+  function step(ts){if(!t0)t0=ts;const p=(ts-t0)/dur;if(p>=1){el.remove();return;}
+    const e=p<0.2?p/0.2:p>0.8?(1-p)/0.2:1;
+    el.style.opacity=e*0.9;el.style.left=(sx+dx*p)+'px';el.style.top=(sy+dy*p)+'px';
+    requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+setInterval(shoot,3000);setTimeout(shoot,800);
+</script>
+</body>
+</html>
